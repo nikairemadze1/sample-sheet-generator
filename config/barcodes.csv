@@ -1,4 +1,4 @@
-Index_Barcode_Num,Index_Barcode_Sequence,,
+Index_Barcode_Num,Index_Barcode_Sequence,Plate_id,Well_id
 Z0001,CAGCTCGAATGCGAT,Plate 1 (P1),A1
 Z0002,CATGTGCAGCCATCGAT,Plate 1 (P1),B1
 Z0003,CATCACACATGAATGAT,Plate 1 (P1),C1

@@ -1,6 +1,6 @@
 application_name,description,application_type
 WGS Native ,Ultima-native PCR-free WGS (Solaris Free workflow),native
-WGS Native Non-HumanWGS Native Amplified,Ultima-native PCR-free (non-human) WGS (Solaris Free workflow)Amplified Ultima-native WGS (Solaris Free workflow),native_nonhuman
+WGS Native Non-Human,Ultima-native PCR-free (non-human) WGS (Solaris Free workflow)Amplified Ultima-native WGS (Solaris Free workflow),native_nonhuman
 ppmSeq,ppmSeq™ (Solaris Free workflow),ppmSeq
 WGS Native Amplified,Amplified Ultima-native WGS,native
 WGS Native Amplified Non-Human,Amplified Ultima-native WGS (non-human),native_nonhuman

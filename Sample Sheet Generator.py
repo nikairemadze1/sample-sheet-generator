@@ -402,7 +402,7 @@ class SampleSheetGenerator:
         # baseline_version field
         ttk.Label(global_frame, text="baseline_version (optional):").grid(row=2, column=0, sticky=tk.W, pady=5)
         self.baseline_version = ttk.Entry(global_frame, width=30)
-        self.baseline_version.insert(0, "0.0.0.0.1")  # Default value
+        self.baseline_version.insert(0, "")  # Default value
         self.baseline_version.grid(row=2, column=1, sticky=tk.W, pady=5, padx=(5, 0))
         
         # CR0ID field
@@ -527,7 +527,11 @@ class SampleSheetGenerator:
                     # Auto-populate application_type from selected application
                     if col['name'] == 'application_type':
                         app_name = self.application_var.get()
-                        if app_name in self.data_manager.application_types:
+                        # Handle custom application entry
+                        if app_name == "Custom (Enter manually)":
+                            app_name = self.application_custom.get().strip()
+                        
+                        if app_name and app_name in self.data_manager.application_types:
                             var.set(self.data_manager.application_types[app_name])
                 
                 elif col['type'] == 'checkbox':
@@ -639,6 +643,20 @@ class SampleSheetGenerator:
         else:
             self.application_custom.grid_remove()  # Hide custom entry
         self.update_application_description()
+        
+        # Auto-update application_type input field if it exists
+        if hasattr(self, 'optional_widgets') and 'application_type' in self.optional_widgets:
+            app_name = self.application_var.get()
+            # Handle custom application entry
+            if app_name == "Custom (Enter manually)":
+                app_name = self.application_custom.get().strip()
+            
+            if app_name and app_name in self.data_manager.application_types:
+                app_type = self.data_manager.application_types[app_name]
+                self.optional_widgets['application_type']['var'].set(app_type)
+            else:
+                # Clear if no mapping exists
+                self.optional_widgets['application_type']['var'].set('')
     
     def update_application_description(self):
         """Update the description label for application."""
@@ -1049,6 +1067,16 @@ class SampleSheetGenerator:
                 # Extract optional column values
                 for idx, col in enumerate(self.optional_columns):
                     col_value = values[4 + idx] if (4 + idx) < len(values) else ''
+                    
+                    # Auto-populate application_type from Global section if missing
+                    if col['name'] == 'application_type' and not col_value:
+                        current_app = self.application_var.get()
+                        if current_app == "Custom (Enter manually)":
+                            current_app = self.application_custom.get().strip()
+                        
+                        if current_app and current_app in self.data_manager.application_types:
+                            col_value = self.data_manager.application_types[current_app]
+                    
                     sample_data[col['name']] = col_value
                     tree_values.append(col_value)
                 
@@ -1122,6 +1150,16 @@ class SampleSheetGenerator:
                     # Get optional column values from CSV
                     for col in self.optional_columns:
                         col_value = row.get(col['name'], '').strip()
+                        
+                        # Auto-populate application_type from Global section if missing
+                        if col['name'] == 'application_type' and not col_value:
+                            current_app = self.application_var.get()
+                            if current_app == "Custom (Enter manually)":
+                                current_app = self.application_custom.get().strip()
+                            
+                            if current_app and current_app in self.data_manager.application_types:
+                                col_value = self.data_manager.application_types[current_app]
+                        
                         sample_data[col['name']] = col_value
                         tree_values.append(col_value)
                     
@@ -1346,6 +1384,9 @@ class SampleSheetGenerator:
             'type': 'dropdown',
             'options': self.data_manager.application_type_options
         })
+        
+        # Don't auto-fill existing samples - just add the column structure
+        # Existing samples will show blank, new samples will auto-populate
         
         self.update_columns_display()
         self.rebuild_samples_tree()

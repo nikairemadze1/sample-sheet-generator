@@ -40,3 +40,6 @@ Thumbs.db
 # Test files
 test_*.csv
 *_test.csv
+
+# Legacy/duplicate files
+column_management_additions.py
