@@ -1,0 +1,6 @@
+destination,description
+localNas,Upload to local NAS storage
+customer,Direct customer delivery
+ultima,Ultima Genomics internal storage
+arc-customer,Archive and deliver to customer
+Custom,Enter a custom destination
