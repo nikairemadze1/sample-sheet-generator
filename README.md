@@ -82,7 +82,7 @@ Example:
 ```csv
 application_name,description,application_type
 WGS Native,Whole genome sequencing native workflow,native
-WGS RapidAmp,Whole genome sequencing with amplification,rapid_amp
+ppmSeq,ppmSeq™ (Solaris Free workflow),ppmSeq
 ```
 
 ### destinations.csv
